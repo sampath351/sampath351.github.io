@@ -46,7 +46,7 @@ window.SagaDemos = (function () {
     function set(s) {
       step = s;
       const [group, title, desc] = STEPS[s];
-      $("#pl-phase").textContent = s === 0 ? "BEFORE THE WORKFLOW" : `GROUP ${s} / 4 · ${group.toUpperCase()}`;
+      $("#pl-phase").textContent = s === 0 ? "Before the workflow" : `Group ${s} of 4 · ${group}`;
       $("#pl-title").textContent = title; $("#pl-desc").textContent = desc;
       track.querySelectorAll("button").forEach((b) => { const n = +b.dataset.s; b.classList.toggle("on", n === s); b.classList.toggle("done", n < s); b.setAttribute("aria-selected", n === s); });
       gRaw.style.opacity = s === 0 ? 1 : s === 1 ? .35 : 0;
@@ -193,7 +193,7 @@ window.SagaDemos = (function () {
       const out = PlannerModel.run(S), ms = out.ms;
       const row = (k, a, b) => `<tr><td>${k}</td><td>${fmt(a)}</td><td class="s2">${fmt(b)}</td></tr>`;
       $("#pz-ms").innerHTML = `
-        <div class="pz-big"><span class="mono">PLANNING DATE · S2 · FINAL REVIEW DONE</span><b>${ms.s2.gfr ? ms.s2.gfr.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—"}</b>
+        <div class="pz-big"><span class="mono">Planning date · S2 · final review done</span><b>${ms.s2.gfr ? ms.s2.gfr.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "—"}</b>
           <span>${out.prep.spare >= 0 ? `Prep fits: ${r1(out.prep.req)} h needed, ${r1(out.prep.available)} h available (${out.prep.weeks} wk)` : `<em>Prep shortfall: ${r1(-out.prep.spare)} h. Move the mapping start later or add prep capacity.</em>`}${ms.prepDone ? ` · prep done ${fmt(ms.prepDone)}` : ""}</span></div>
         <table class="pz-mt"><thead><tr><th>Milestone</th><th>S1 · no buffers</th><th class="s2">S2 · with buffers</th></tr></thead><tbody>
           ${row("Spatial + textual complete", ms.s1.sp, ms.s2.sp)}${row("Final clean complete", ms.s1.fc, ms.s2.fc)}${row("Final review complete", ms.s1.gfr, ms.s2.gfr)}</tbody></table>`;

@@ -11,9 +11,11 @@
   fill(S);
   const p = S.person;
 
+  const valHTML = (v) => { const m = String(v).match(/^(.*?\d[^\s]*)\s+([A-Za-z%]+)$/); return m ? `${esc(m[1])}<small>${esc(m[2])}</small>` : esc(v); };
+
   $("#glance").innerHTML = S.hero.glance.map((g) => `
     <a class="gl rv" href="${esc(g.link || "#")}">
-      <span class="v">${esc(g.value)}</span>
+      <span class="v">${valHTML(g.value)}</span>
       <span class="l">${esc(g.label)}</span>
       <span class="d">${esc(g.detail)}</span>
       <span class="ev" aria-hidden="true">→</span>
@@ -37,7 +39,7 @@
       <div class="r-pts">${o.points.map((x) => `<p>${mdInline(x)}</p>`).join("")}${o.link ? `<a href="${esc(o.link)}" class="r-link">${esc(o.linkLabel || "Read more")} →</a>` : ""}</div>
     </div>`).join("");
   const E = S.experience.education;
-  $("#edu").innerHTML = `<span class="mono">EDUCATION · ${esc(E.period)}</span><h4>${esc(E.degree)}, ${esc(E.school)}</h4><p>${mdInline(E.note)}</p>${E.languages ? `<p class="langs"><span class="mono">LANGUAGES</span> ${esc(E.languages)}</p>` : ""}`;
+  $("#edu").innerHTML = `<span class="mono">Education · ${esc(E.period)}</span><h4>${esc(E.degree)}, ${esc(E.school)}</h4><p>${mdInline(E.note)}</p>${E.languages ? `<p class="langs"><span class="mono">Languages</span> ${esc(E.languages)}</p>` : ""}`;
 
   $("#work-list").innerHTML = S.work.items.map((w) => {
     const tag = w.status === "live" ? "a" : "div";
