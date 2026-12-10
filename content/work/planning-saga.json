@@ -47,7 +47,7 @@
       "id": "brief",
       "label": "Brief",
       "heading": "Every parcel, every city, one standard",
-      "body": "The cities spanned Europe, the Americas, Australia, the Middle East and East Asia, and several were usually in production at once. The founding partner led the consultancy from the Netherlands while pursuing higher studies there; I led the work on the ground in India: production, systems, hiring, training and the weekly client relationship.\n\n*The client is not named here. The workflow is shown only at the level of its four groups, and the interactive parts use fictional data or real geometry with location, addresses and attributes removed.*",
+      "body": "The cities spanned Europe, the Americas, Australia, the Middle East and East Asia, and several were usually in production at once. The founding partner led the consultancy from the Netherlands while pursuing higher studies there; I led the work on the ground in India: production, systems, hiring, training and the client relationship.\n\n*The client is not named here. The workflow is shown only at the level of its four groups, and the interactive parts use fictional data or real geometry with location, addresses and attributes removed.*",
       "lead": "Real cities as plot-level land parcels: clean polygons with addresses and attributes, ready to load into a global metaverse real-estate platform."
     },
     {
@@ -117,7 +117,7 @@
       "id": "planning",
       "label": "Planning",
       "heading": "A planning model for the manager's view",
-      "body": "To commit to delivery dates with a small team and several cities in parallel, I built a capacity and deadline model, with AI help on the formula logic. It was my management tool, not a product. It takes a city's scope, the team's real availability and everything that eats into it (admin, onboarding, holidays, unplanned leave and unplanned work), and gives a dated plan in two scenarios. The cautious one, with buffers, was the date we committed to.\n\nIn use, its finish dates held at about **95% accuracy** against actual completion.\n\nTry it below. The people and the city in it are fictional; change anything and the dates update.",
+      "body": "To commit to delivery dates with a small team and several cities in parallel, I built a capacity and deadline model. It was my management tool, not a product. It takes a city's scope, the team's real availability and everything that eats into it (admin, onboarding, holidays, unplanned leave and unplanned work), and gives a dated plan in two scenarios. The cautious one, with buffers, was the date we committed to.\n\nIn use, its finish dates held at about **95% accuracy** against actual completion.\n\nTry it below. The people and the city in it are fictional; change anything and the dates update.",
       "embed": "planner-demo"
     },
     {
@@ -149,7 +149,7 @@
       "id": "client",
       "label": "Client & growth",
       "heading": "Owning the relationship",
-      "body": "Weekly progress and strategy reports, and scope questions handled city by city. I drafted the pre-final **client–consultant service agreement** from scratch, legal terms included.\n\nI was also involved in business development, with market research and stakeholder interviews on where the practice could grow.",
+      "body": "Progress and strategy updates twice a week, and scope questions handled city by city. I drafted the pre-final **client–consultant service agreement** from scratch, legal terms included.\n\nI was also involved in business development, with city-level market research on where the practice could grow.",
       "lead": "The client's primary contact for more than three years."
     },
     {
@@ -187,7 +187,7 @@
         {
           "v": "3+ yrs",
           "l": "primary client liaison",
-          "s": "weekly progress & strategy reports"
+          "s": "progress & strategy updates twice a week"
         }
       ]
     },

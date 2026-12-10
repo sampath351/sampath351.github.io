@@ -115,7 +115,7 @@
       "id": "method",
       "label": "Method",
       "heading": "Two indices, one overlay",
-      "lead": "Two weighted indices on a common 1–5 scale, combined 50/50 into five hazard classes. All analysis in ArcGIS Pro, 2022, before I used any AI tools.",
+      "lead": "Two weighted indices on a common 1–5 scale, combined 50/50 into five hazard classes. All analysis in ArcGIS Pro, 2022.",
       "body": "",
       "bars": {
         "title": "Landslide index · indicator weights",
