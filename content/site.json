@@ -16,13 +16,13 @@
   "hero": {
     "kicker": "GIS production · Spatial analysis · Workflow automation",
     "headline": "Urban planner. Geospatial technical lead.",
-    "statement": "For four years I ran delivery at a geospatial consultancy, leading a team of about ten that mapped 1.5 million+ land parcels across 35–40 cities on five continents. I designed the delivery system and its automations, hired and trained the team, and handled client communications.",
+    "statement": "For four years I ran delivery at a geospatial consultancy, leading a team of about ten that mapped 1.5 million+ land parcels across 35–40 cities on five continents. I helped build and refine the delivery system with the founder, designed its automations, hired and trained the team, and handled client communications.",
     "intro": "Currently a GIS Associate at Artelia Consulting Engineers, on APIIC's BHAVYA scheme projects. Next, I want the statistical and machine-learning depth to move from production mapping to spatial modelling.",
     "glanceTitle": "Profile at a glance",
     "glance": [
       {
         "value": "4 yrs",
-        "label": "Sole on-ground lead",
+        "label": "On-ground operations lead",
         "detail": "Ran production, systems, team and client for a geospatial consultancy",
         "link": "#experience"
       },
@@ -86,7 +86,7 @@
         {
           "title": "Delivery system",
           "points": [
-            "Designed and refined a 10-stage GIS delivery framework with QA gates at neighbourhood and city level",
+            "Built and refined, with the founder, a 10-stage GIS delivery framework with QA gates at neighbourhood and city level",
             "Wrote the workflow procedures for every stage, plus city-preparation protocols and post-delivery retrospectives",
             "Researched local property prices for every city, so the price per square foot (or local unit) we used stayed close to real market rates"
           ]
@@ -111,9 +111,9 @@
         {
           "title": "Client & growth",
           "points": [
-            "Primary client liaison for 3+ years, with weekly progress and strategy reporting",
+            "Primary client liaison for 3+ years, with progress and strategy updates twice a week",
             "Drafted the pre-final client–consultant service agreement, including its legal terms",
-            "Involved in business development: market research and stakeholder interviews on where the practice could grow"
+            "Involved in business development: city-level market research on where the practice could grow"
           ]
         }
       ],
@@ -257,24 +257,24 @@
     ]
   },
   "approach": {
-    "title": "How I use AI",
+    "title": "How I work",
     "titleMuted": "",
-    "intro": "I draft the idea, the intent and the flow; AI does most of the execution. Before anything is used, I check what comes out against real data.",
+    "intro": "I set the idea and the flow, write the logic, and check what comes out against real data before anything is used.",
     "items": [
       {
         "tag": "Production",
         "title": "Code & automation",
-        "body": "Python, Apps Script and API pipelines: I designed the logic and the flow, AI wrote most of the code, and I tested it against real data before it went near production. At Planning Saga the automation layer (checks, data pulls, API calls, cleaning, formatting to client spec, QA) and the capacity & deadline model were built this way."
+        "body": "Python, Apps Script and API pipelines: I designed the logic and the flow, wrote the code, and tested it against real data before it went near production. At Planning Saga the automation layer (checks, data pulls, API calls, cleaning, formatting to client spec, QA) and the capacity & deadline model were built this way."
       },
       {
         "tag": "Building",
         "title": "Tools, end to end",
-        "body": "Tools I designed and AI built: a local Node.js CV editor, this portfolio (including its map engine and data pipeline), plugins and add-ons for software I use daily, and personal quality-of-life tools such as custom apps for my e-readers, desktop organisers, and maintenance scripts for my photo and media libraries."
+        "body": "Tools I designed and built: a local Node.js CV editor, this portfolio (including its map engine and data pipeline), plugins and add-ons for software I use daily, and personal quality-of-life tools such as custom apps for my e-readers, desktop organisers, and maintenance scripts for my photo and media libraries."
       },
       {
         "tag": "Operations",
         "title": "Systems & documentation",
-        "body": "Workflow procedures, training material, client reports, proposals and a service-agreement draft. I set out what each needed, AI helped structure and draft, and I wrote and checked the final versions."
+        "body": "Workflow procedures, training material, client reports, proposals and a service-agreement draft. I set out what each needed, then wrote and checked the final versions."
       },
       {
         "tag": "Learning",
@@ -283,10 +283,10 @@
       }
     ],
     "principleTitle": "My rule",
-    "principle": "I set the idea and the flow, AI executes, and data decides. Every output gets checked against something independent: a published total, a hand-checked sample, or a QA gate.",
-    "principleExample": "Example: the capacity & deadline model for city projects. I designed its four sections, the rules and the benchmarks; AI wrote the formula logic. I then checked its dates against actual completions, where it held to about 95%.",
+    "principle": "I set the idea and the flow, I write the logic, and data decides. Every output gets checked against something independent: a published total, a hand-checked sample, or a QA gate.",
+    "principleExample": "Example: the capacity & deadline model for city projects. I designed its four sections, the rules and the benchmarks, and wrote the formula logic. I then checked its dates against actual completions, where it held to about 95%.",
     "principleLink": "work/planning-saga.html#planning",
-    "note": "For context: everything before Planning Saga, including my B.Plan thesis, studio work and internships such as WRI India, predates these tools and was done without AI."
+    "note": "For context: everything before Planning Saga, including my B.Plan thesis, studio work and internships such as WRI India, was done independently."
   },
   "evidence": {
     "title": "Skills",
@@ -351,7 +351,7 @@
       },
       {
         "group": "Code",
-        "skill": "AI-assisted development & prompt engineering",
+        "skill": "Python & Apps Script automation",
         "saga": 2,
         "thesis": null,
         "wri": null,
