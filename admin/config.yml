@@ -47,7 +47,6 @@ collections:
             label: Top of page
             widget: object
             fields:
-              - { name: kicker, label: Small line above name, widget: string, required: false }
               - { name: headline, label: Headline under name, widget: string }
               - { name: statement, label: Main statement, widget: text }
               - { name: intro, label: Second line, widget: text, required: false }
