@@ -63,3 +63,64 @@
   document.addEventListener("content:ready", build);
   if (document.readyState !== "loading") build(); else document.addEventListener("DOMContentLoaded", build);
 })();
+
+/* Section numbers sized to their headings (POLISH v6 in main.css).
+   Home: each section number runs from the cap top of the section title to the last baseline of its intro
+   (title only on narrow screens, where the intro runs full width under it).
+   Case studies and Lab pages: each chapter number runs from the cap top to the last baseline of the
+   chapter title. Recomputed when fonts load, when content arrives and on resize. */
+(function () {
+  const ASC = .878, DESC = .21, CAP = .686;   // Archivo vertical metrics, in em
+  let dA = 0;                                   // height of the digits above the baseline, in em
+  function digits() {
+    if (dA) return dA;
+    try { const c = document.createElement("canvas").getContext("2d"); c.font = "800 1000px Archivo"; dA = c.measureText("0123456789").actualBoundingBoxAscent / 1000; } catch (e) { dA = 0; }
+    if (!(dA > .6 && dA < .8)) dA = .7;
+    return dA;
+  }
+  const box = (el) => { const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize), lh = cs.lineHeight === "normal" ? fs * 1.2 : parseFloat(cs.lineHeight); return { fs, gap: (lh - (ASC + DESC) * fs) / 2 }; };
+  const capTop = (el) => { const b = box(el); return el.getBoundingClientRect().top + b.gap + (ASC - CAP) * b.fs; };
+  const lastBase = (el) => { const b = box(el); return el.getBoundingClientRect().bottom - b.gap - DESC * b.fs; };
+  const lift = (fs) => fs * (.5 - (ASC + DESC) / 2 + ASC - digits());   // digit top below the top of a line-height:1 box
+
+  function home(h, short) {
+    const b = h.querySelector(".no b"), t = h.querySelector("h2"), p = h.querySelector("p");
+    if (!b || !t) return;
+    h.classList.toggle("no-short", !!short);   // number spans the title only, intro runs full width
+    for (let k = 0; k < 4; k++) {
+      const under = !p || !p.textContent.trim() || getComputedStyle(p).gridColumnStart === "1";
+      const top = capTop(t), bot = under ? lastBase(t) : lastBase(p);
+      const fs = Math.max(24, (bot - top) / digits());
+      h.style.setProperty("--no-fs", fs.toFixed(1) + "px");
+      h.style.setProperty("--no-y", (top - t.getBoundingClientRect().top - lift(fs)).toFixed(1) + "px");
+      const w = Math.ceil(b.getBoundingClientRect().width), was = parseFloat(h.style.getPropertyValue("--no-w")) || 0;
+      h.style.setProperty("--no-w", w + "px");
+      if (Math.abs(w - was) < 2) break;
+    }
+    // a long intro in a narrow column would make the number too wide: fall back to the title only
+    if (!short && parseFloat(h.style.getPropertyValue("--no-w")) > h.clientWidth * .3) home(h, true);
+  }
+  function chapter(ch) {
+    const b = ch.querySelector(":scope > .lbl b"), body = ch.querySelector(".ch-body"), t = body && body.querySelector(":scope > h3");
+    if (!b || !t) return;
+    const side = getComputedStyle(ch).gridTemplateColumns.trim().split(/\s+/).length > 1;
+    // beside the title: as tall as the whole title; stacked above it (phones): as tall as one title line
+    const top = capTop(t), fs = Math.max(20, ((side ? lastBase(t) : top + CAP * box(t).fs) - top) / digits());
+    ch.style.setProperty("--cn-fs", fs.toFixed(1) + "px");
+    ch.style.setProperty("--cn-y", ((side ? top - body.getBoundingClientRect().top : 0) - lift(fs)).toFixed(1) + "px");
+    ch.style.setProperty("--cn-b", (8 - fs * (1 - .5 + (ASC + DESC) / 2 - ASC)).toFixed(1) + "px");   // label sits 8px under the digits
+  }
+  function run() {
+    const heads = [...document.querySelectorAll(".sec-head")];
+    heads.forEach((h) => home(h, false));
+    if (heads.some((h) => h.classList.contains("no-short"))) heads.forEach((h) => home(h, true));   // one style per page
+    document.querySelectorAll(".chapter").forEach(chapter);
+  }
+  let t;
+  const later = () => { clearTimeout(t); t = setTimeout(run, 60); };
+  document.addEventListener("content:ready", later);
+  addEventListener("resize", later);
+  addEventListener("load", later);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+  later();
+})();
