@@ -81,7 +81,7 @@
       "id": "build",
       "label": "Build",
       "heading": "How it was built",
-      "body": "Built with AI (Claude). The checks follow my address work in parcel delivery; the code was written with AI, and the planted-error test above is how it was checked. The notebook walks through each step on the bundled extract."
+      "body": "The checks follow my address work in parcel delivery; I wrote the code, and the planted-error test above is how it was checked. The notebook walks through each step on the bundled extract."
     }
   ],
   "next": { "label": "Planning Saga, where these checks come from", "href": "../work/planning-saga.html" }
