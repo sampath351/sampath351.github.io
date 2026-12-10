@@ -1157,3 +1157,40 @@ body :is(.gl-head span, .readout .l, .meta dt) { font-size: 12.5px; }
 
 /* the glance band's bottom rule must not sit on the first panel below it */
 .cs-glance { margin-bottom: 36px; }
+
+/* ==========================================================================
+   POLISH v6 (10 Dec 2026) - section numbers, header button, hero
+   1. Home section heads: one bold orange number, as tall as the title plus its intro (cap top of the
+      title to the last baseline of the intro), like the name in the hero. rail.js sizes it; the values
+      here are only the fallback. On narrow screens it spans the title, and the intro runs full width.
+   2. Case-study and Lab chapters: the chapter number is as tall as the chapter title.
+   3. The Sections button fits inside the top bar on touch screens too (hit area extended invisibly).
+   4. No orange tab on the Experience card. (The kicker above the name is removed from index.html.)
+   ========================================================================== */
+.sec-head { grid-template-columns: var(--no-w, 150px) minmax(0, 1fr); column-gap: clamp(18px, 2.2vw, 32px); align-items: start; }
+.sec-head h2 { grid-column: 2; grid-row: 1; }
+.sec-head p { grid-column: 2; grid-row: 2; }
+body .sec-head .no {
+  grid-column: 1; grid-row: 1 / span 2; height: 0; overflow: visible; border-top: 0; padding: 0;
+  font-family: var(--f-cond); font-stretch: 62%; font-weight: 800; font-size: var(--no-fs, 140px);
+  line-height: 1; letter-spacing: -.02em; color: var(--sig); font-variant-numeric: lining-nums tabular-nums;
+}
+body .sec-head .no b { display: block; width: max-content; font: inherit; color: inherit; margin-top: var(--no-y, 0px); }
+body .sec-head.no-short .no { grid-row: 1; }
+.sec-head.no-short p { grid-column: 1 / -1; }
+@media (max-width: 720px) {
+  .sec-head { grid-template-columns: var(--no-w, 56px) minmax(0, 1fr); column-gap: 14px; }
+  body .sec-head .no { grid-row: 1; }
+  .sec-head p { grid-column: 1 / -1; }
+}
+
+body .chapter > .lbl b {
+  display: block; width: max-content; font-family: var(--f-cond); font-stretch: 62%; font-weight: 800;
+  font-size: var(--cn-fs, 44px); line-height: 1; letter-spacing: -.02em; color: var(--sig);
+  font-variant-numeric: lining-nums tabular-nums; margin: var(--cn-y, 0px) 0 var(--cn-b, 6px);
+}
+
+.hud .sec-btn { min-height: 0; height: calc(var(--hud-h) - 10px); padding-top: 0; padding-bottom: 0; position: relative; }
+.hud .sec-btn::after { content: ""; position: absolute; inset: -5px -4px; }
+
+.anchor::before { content: none; }
